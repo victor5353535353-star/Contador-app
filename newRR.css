@@ -1,0 +1,254 @@
+:root {
+    --bg-modal: #4C5C71;
+    --bg-block: #2D3E55;
+    --bg-input: #34495E;
+    --border-color: #3D5A80;
+    --accent-color: #5C78FF;
+    --text-main: #FFFFFF;
+    --text-dim: #BDC3C7;
+}
+
+.modal {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-modal);
+    border: 2px solid var(--border-color);
+    border-radius: 24px;
+    padding: 24px;
+    gap: 25px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 1;
+    animation: surgir 0.5s ease-out;
+}
+
+.modal.desaparecer {
+    animation: desaparecer 0.5s ease-in;
+}
+
+/* Título e Botão Fechar */
+.modal h3 {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    margin: 0;
+    margin-bottom: 5px;
+}
+
+/* Área de Input de Nome/Saldo */
+.addLongR {
+    display: flex;
+    background: var(--bg-input);
+    border-bottom: 4px solid var(--border-color);
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+    height: 50px;
+}
+
+#namelongR, #valuelongR {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0 15px;
+    outline: none;
+}
+
+#namelongR { flex: 3; }
+#valuelongR { 
+    flex: 2; 
+    border-left: 2px solid var(--border-color); 
+}
+
+#addbtnLR {
+    flex: 1;
+    background: var(--border-color);
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.config {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.folder {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 12px;
+    width: 100%;
+    height: 50px;
+    background: var(--bg-block);
+    border-radius: 0 0 24px 24px;
+    
+    /* ajuste de folder pra ignorar padding*/
+    margin-left: -24px;
+    margin-right: -24px;
+    margin-bottom: -24px;
+    width: calc(100% + 48px);
+}
+
+.folder button {
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.type, .time, .rules {
+    background: var(--bg-block);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Botões Diária/Mensal/Anual */
+.type {
+    display: flex;
+    height: 50px;
+}
+
+.type button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.type button.active {
+    background: var(--border-color);
+    color: white;
+}
+
+/* Bloco Time (Repetir a cada / Começa) */
+.time {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.time-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+}
+
+.time input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--border-color);
+    color: white;
+    text-align: center;
+    outline: none;
+    width: 100%;
+    width: 50px;
+}
+
+#date {
+    width: 50%;
+}
+
+/* Bloco Rules (Checkboxes e Selects) */
+.rules {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.rules .opition {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rules .check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+}
+
+/* Bolinha Customizada */
+.rules .check input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #5C6B7F;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+}
+
+.rules .check input[type="checkbox"]:checked {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.rules .check input[type="checkbox"]:checked::after {
+    content: '✔';
+    position: absolute;
+    color: white;
+    font-size: 12px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Selects Profissionais */
+.rules select {
+    appearance: none;
+    background: var(--bg-input);
+    color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 8px 30px 8px 12px;
+    outline: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="white"><path d="M0 0l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+/* Input Notificar */
+#number-notify {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--border-color);
+    color: white;
+    width: 40px;
+    text-align: center;
+    outline: none;
+}
+
+@keyframes surgir {
+    0% {
+      left: -150px;
+    }
+    
+    100% {
+      left: 50%;
+    }
+}
+
+@keyframes desaparecer {
+    0% {
+      left: 50%;
+    }
+    
+    100% {
+      left: -150px;
+    }
+}

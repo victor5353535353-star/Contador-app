@@ -1,0 +1,173 @@
+<!DOCTYPE HTML>
+ <html lang="pt-br">
+     <head>
+         <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="shortcut icon" href="favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Contador" />
+<link rel="manifest" href="site.webmanifest" />
+
+         <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+         <link rel="stylesheet" href="contador.css">
+         <link rel="stylesheet" href="newRR.css">
+         <title>Contador</title>
+     </head>
+     <body>
+      <div class="content-blur">
+       <div class="finance">
+         <div class="total">
+              <div class="saldo" style="--background-carter: green;">
+               <p class="sp">0</p>
+              </div>
+              <div class="divida" style="--background-carter: red;">
+               <p class="dp">0</p>
+              </div>
+              <div class="restante">
+               <p class="rp">0</p>
+              </div>
+         </div>
+         <button class="btnextention"><</button>
+        </div>
+         
+       <div class="contador">
+              <div class="centralizasion">
+               <div class="countType">
+                   <div id=active class="saldoColor" style="--border-color: green; --background-color: #66BB6A; --border-rotate: 10px 0 0 10px;"></div>
+                   <div class="dividaColor" style="--border-color: red; --background-color: #EF5350; --border-rotate: 0 10px 10px 0;"></div>
+               </div>
+              </div>
+              <div class="addpay">
+                  <input id="namepay" type="text" placeholder="Nome da entrada">
+                  <input id="valuepay" type="number" placeholder="Saldo">
+                  <span class="required">Insira o nome e valor da entrada ! </span>
+                  <button id="addbtn">+</button>
+              </div>
+                
+           <div class="payarea">
+
+           </div>
+       </div>
+      </div>
+       
+       <div class="modal">
+           
+        <h3 id="h3-modal">Entrada recorrente:</h3>  
+        
+        <div class="addLongR">
+           <input id="namelongR" type="text" placeholder="Nome da entrada">
+           <input id="valuelongR" type="number" placeholder="Saldo">
+           <span class="required">Insira o nome e valor da entrada ! </span>
+           <button id="addbtnLR">+</button>
+        </div>
+        
+        <div class="config">
+         
+          <div class="type">
+              <button id="typeYer">Diária</button> 
+              <button id="typeMount">Mensal</button> 
+              <button id="typeDay">Anual</button> 
+           </div>
+           
+          <div class="time">
+            <div class="time-container">
+               <label for="repeticao">Repetir a cada:</label>
+             <input id="number" type="number" step="1" value="1">
+               <label for="repeticao">ano.</label>
+            </div>
+            
+            <div class="time-container">
+              <label for="start">Começa:</label>
+             <input id="date" type="date" id="start">
+            </div>
+          </div>
+          
+          <div class="rules">
+             <div class="opition">
+                 
+              <div class="check">
+               <label for="repeat">Repetição específica</label>
+               <input type="checkbox" id="repeat">
+              </div>
+              
+              <div class="opition-recurrence">
+                  <select id="month">
+                      <option value="1">Janeiro</option>
+                      <option value="2">Fevereiro</option>
+                      <option value="3">Março</option>
+                      <option value="4">Abril</option>
+                      <option value="5">Maio</option>
+                      <option value="6">Junho</option>
+                      <option value="7">Julho</option>
+                      <option value="8">Agosto</option>
+                      <option value="9">Setembro</option>
+                      <option value="10">Outubro</option>
+                      <option value="11">Novembro</option>
+                      <option value="12">Dezembro</option>
+                  </select>
+                  
+                  <select id="day">
+                   <option value="1">1</option>
+                   <option value="2">2</option>
+                   <option value="3">3</option>
+                   <option value="4">4</option>
+                   <option value="5">5</option>
+                   <option value="6">6</option>
+                   <option value="7">7</option>
+                   <option value="8">8</option>
+                   <option value="9">9</option>
+                   <option value="10">10</option>
+                   <option value="11">11</option>
+                   <option value="12">12</option>
+                   <option value="13">13</option>
+                   <option value="14">14</option>
+                   <option value="15">15</option>
+                   <option value="16">16</option>
+                   <option value="17">17</option>
+                   <option value="18">18</option>
+                   <option value="19">19</option>
+                   <option value="20">20</option>
+                   <option value="21">21</option>
+                   <option value="22">22</option>
+                   <option value="23">23</option>
+                   <option value="24">24</option>
+                   <option value="25">25</option>
+                   <option value="26">26</option>
+                   <option value="27">27</option>
+                   <option value="28">28</option>
+                   <option value="29">29</option>
+                   <option value="30">30</option>
+                   <option value="31">31</option>
+                  </select>
+              </div>
+              
+             </div>
+             
+             <div class="opition">
+                 
+              <div class="check">
+               <label for="notify">Notificar</label>
+               <input type="checkbox" id="notify">
+              </div>
+              
+              <div class="opition-recurrence">
+                 <input id="number-notify" type="number" step="1">
+                 <label for="number-notify">dia antes.</label>
+              </div>
+              
+             </div>
+          </div>
+          
+        </div>
+        
+        <div class="folder">
+          <buttton id="btn-confirm">Adicionar pagamento</buttton>
+          <buttton id="btn-cancel">Cancelar</buttton>
+        </div>
+       </div>
+       
+      <script src="ui.js" type="module"></script>  
+      <script src="uiaddRR.js" type="module"></script> 
+     </body>
+ </html>

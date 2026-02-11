@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    outline: none;
+    color: #F8FAFC;
+    font-family: 'Inter', sans-serif;
+}
+
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: inner-spin-button !important;
+    opacity: 1 !important;
+}
+
+input[type=number] {
+    -moz-appearance: number-input !important;
+}
+
+
+input::placeholder {
+    color: #94A3B8;
+}
+
+.button {
+    cursor: pointer !important;
+}
+
+.required {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: -18px;
+    color: #BB3A3B;
+}
+
+body, .content-blur {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    padding: 5px;
+    align-items: center;
+    justify-content: flex-start;
+    background: #0F172A;
+}
+
+.finance {
+    display: flex;
+    flex-direction: column;
+    min-width: 100px;
+    min-height: 50px;
+    background: #1E293B;
+    border: 2px solid #3D5A80;
+    border-radius: 5px;
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    transition: 0.5s width ease;
+}
+
+.divida, .saldo {
+    border-bottom: 5px solid var(--background-carter);
+    width: 100%;
+    height: 25px;
+}
+
+.divida {
+    margin-top: 20px;
+}
+
+.rp {
+    margin-top: 20px;
+    color: #9BBCD1;
+}
+
+.btnextention {
+    position: absolute;
+    right: -20px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    transition: 0.5s all ease-in;
+}
+
+span {
+    font-size: 0.9rem;
+}
+
+.centralizasion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.countType {
+    display: flex;
+    position: absolute;
+    flex-direction: row;
+    top: -30px;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    width: 50%;
+}
+
+.dividaColor, .saldoColor {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    background: var(--background-color);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    border-radius: var(--border-rotate);
+}
+
+.dividaColor {
+    border-right: 1px solid var(--border-color);
+}
+
+.saldoColor {
+    border-left: 1px solid var(--border-color);
+}
+
+#active {
+   border-top: 2px solid white;
+   border-bottom: 2px solid white; 
+}
+
+#active.saldoColor {
+    border-left: 2px solid white;
+}
+
+#active.dividaColor {
+    border-right: 2px solid white;
+}
+
+
+.contador {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-height: 300px;
+    background: #1E293B;
+    padding: 8px;
+    border: 2px solid #3D5A80;
+    border-radius: 20px;
+    margin-top: 250px;
+}
+
+.addpay {
+   display: flex;
+   position: relative;
+   width: 100%;
+   height: 35px;
+   border-bottom: 5px solid #3D5A80;
+   align-items: center;
+}
+
+#valuepay, #namepay {
+    border: none;
+    background: transparent;
+    height: 100%;
+}
+
+#addbtn {
+   -webkit-tap-highlight-color: transparent;
+   border: none;
+   font-size: 1rem;
+   background: #334155;
+   border-radius: 0 10px 0 0;
+   height: 100%;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex: 1;
+}
+
+#valuepay {
+    width: 60px;
+    border-left: 2px solid #3D5A80;
+    padding-left: 5px;
+    flex: 2;
+}
+
+#namepay {
+    width: 120px;
+    flex: 3;
+}
+
+.payarea {
+    display: flex;
+    gap: 10px;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.resource {
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    width: 100%;
+    height: 40px;
+    background: #334155;
+    border-radius:0 10px 10px 0;
+    animation: apearency 0.2s ease-out;
+}
+
+.resource.pay {
+    border-left: 10px solid green;
+}
+
+.resource.div {
+    border-left: 10px solid red;
+}
+
+.resource div {
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.resource.excluir {
+    animation: excluir 0.2s ease-in forwards;
+}
+
+.resource button {
+    background: #5EC060;
+    border-radius: 2px;
+    width: 40px;
+    height: 100%;
+    border: none;
+}
+
+.info {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+}
+
+@keyframes apearency {
+    0% {
+        margin-right: 200%;
+    }
+    
+    100% {
+        margin-right: 0;
+    }
+}
+
+@keyframes excluir {
+    0% {
+        margin-right: 0;
+    }
+    
+    100% {
+        margin-right: 200%;
+    }
+}
+
+@media (hover: hover) {
+    #addbtn:hover {
+       background: #333955;
+    }
+
+    .pay button:hover {
+        background: #77E06E;
+    }
+}
+
+@media (hover: none) {
+    #addbtn:active, .pay button:active {
+        background: #475569; /* Um feedback visual rápido ao tocar */
+    }
+}
+
+
+
+@media (orientation: landscape) {
+    body {
+        min-height: 100svh;
+    }
+    
+    .finance {
+        justify-content: center;
+        margin: 0;
+        top: 0;
+        left: 0;
+        min-height: 30px;
+        width: 100%;
+        border-radius: 0;
+    }
+    
+    .total {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        align-items: center;
+        justify-content: space-around;
+    }
+    
+    .divida, .saldo, .restante {
+        display: flex;
+        align-items: center;
+        margin-top: 0;
+        width: 50%;
+        height: 10px;
+    }
+    
+    .rp {
+        margin-top: 0;
+    }
+    
+    .contador {
+        margin-top: 40px;
+        width: 60vw;
+        height: 200px;
+    }
+    
+    .centralizasion {
+        position: absolute;
+        right: -25px;
+        flex-direction: column;
+        height: 100%;
+        width: 50px;
+    }
+    
+    .countType {
+        flex-direction: column;
+        right: -20px;
+        top: 20px;
+        height: 200px;
+        width: 20px;
+    }
+    
+    .saldoColor {
+        border-top: 1px solid var(--border-color);
+        border-left: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+        border-radius: 10px 10px 0 0;
+    }
+    
+    .dividaColor {
+        border-bottom: 1px solid var(--border-color);
+        border-left: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+        border-radius: 0 0 10px 10px;
+    }
+    
+    #active.saldoColor {
+        border-bottom: none;
+        border-top: 2px solid white;
+        border-left: 2px solid white;
+        border-right: 2px solid white;
+        border-radius: 10px 10px 0 0;
+    }
+    
+    #active.dividaColor {
+        border-top: none;
+        border-bottom: 2px solid white; 
+        border-left: 2px solid white;
+        border-right: 2px solid white;
+        border-radius: 0 0 10px 10px;
+    }
+    
+    .btnextention {
+        display: none;
+    }
+}
